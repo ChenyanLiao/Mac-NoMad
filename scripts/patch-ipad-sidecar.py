@@ -12,7 +12,7 @@ import re
 import sys
 from pathlib import Path
 
-PATCH_MARKER = "// [nomad-mac patched]"
+PATCH_MARKER = "// [mac-nomad patched]"
 
 
 def replace_once(text: str, old: str, new: str, label: str) -> str:

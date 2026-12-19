@@ -32,20 +32,20 @@
 
 把下面这段提示词直接发给你的 Antigravity / Claude Code / Codex CLI：
 
-> 请安装并使用 https://github.com/ChenyanLiao/Mac-NoMad 这个 `nomad-mac` skill，帮我把这台 Mac mini / Mac Studio 配置成可移动、无显示器开机自动无线连 iPad 当主屏的小服务器。先读取 `SKILL.md` 并运行 `scripts/probe-env.sh` 探测环境，严格按 Phase 0–5 关卡制推进；涉及 `sudo` 或 macOS 系统隐私开关时停下来引导我操作，并用命令行校验通过后再继续。
+> 请安装并使用 https://github.com/ChenyanLiao/Mac-NoMad 这个 `mac-nomad` skill，帮我把这台 Mac mini / Mac Studio 配置成可移动、无显示器开机自动无线连 iPad 当主屏的小服务器。先读取 `SKILL.md` 并运行 `scripts/probe-env.sh` 探测环境，严格按 Phase 0–5 关卡制推进；涉及 `sudo` 或 macOS 系统隐私开关时停下来引导我操作，并用命令行校验通过后再继续。
 
 ### 方式二：安装到本机 Skills 目录
 
 ```bash
 # Antigravity 全局技能目录
-git clone https://github.com/ChenyanLiao/Mac-NoMad.git ~/.gemini/config/skills/nomad-mac
+git clone https://github.com/ChenyanLiao/Mac-NoMad.git ~/.gemini/config/skills/mac-nomad
 
 # Claude Code / Codex CLI（按需）
-# git clone https://github.com/ChenyanLiao/Mac-NoMad.git ~/.claude/skills/nomad-mac
-# git clone https://github.com/ChenyanLiao/Mac-NoMad.git ~/.codex/skills/nomad-mac
+# git clone https://github.com/ChenyanLiao/Mac-NoMad.git ~/.claude/skills/mac-nomad
+# git clone https://github.com/ChenyanLiao/Mac-NoMad.git ~/.codex/skills/mac-nomad
 ```
 
-安装后在对话中直接说：「用 `nomad-mac` 帮我配置无头 Mac mini / Mac Studio + iPad 随航」即可触发。
+安装后在对话中直接说：「用 `mac-nomad` 帮我配置无头 Mac mini / Mac Studio + iPad 随航」即可触发。
 
 ---
 

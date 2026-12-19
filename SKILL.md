@@ -1,5 +1,5 @@
 ---
-name: nomad-mac
+name: mac-nomad
 description: >-
   Reproducible Human-in-the-Loop runbook and automation toolkit to turn an Apple Silicon Mac mini
   or Mac Studio (tested on M4 Mac mini + macOS 27.3 + iPad Pro 2018 11" / iPadOS 26.7.1) into a
