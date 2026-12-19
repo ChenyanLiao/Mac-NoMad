@@ -82,7 +82,7 @@ SUPPORT="$HOME/Library/Application Support/ipad-watchdog"
 [ -x "$SUPPORT/ipad-watchdog" ] && ok "ipad-watchdog installed" || bad "ipad-watchdog missing"
 [ -s "$SUPPORT/target" ] && ok "Target iPad locked ($(cat "$SUPPORT/target"))" || warn "No target UUID locked in $SUPPORT/target"
 [ -f "$SUPPORT/vdisplay-size" ] && ok "vdisplay-size=$(cat "$SUPPORT/vdisplay-size")" || warn "vdisplay-size not set (using compiled default)"
-launchctl list 2>/dev/null | grep -q "com.local.ipad-watchdog" && ok "LaunchAgent com.local.ipad-watchdog loaded" || bad "LaunchAgent com.local.ipad-watchdog not loaded"
+launchctl print "gui/$(id -u)/com.local.ipad-watchdog" >/dev/null 2>&1 && ok "LaunchAgent com.local.ipad-watchdog loaded" || bad "LaunchAgent com.local.ipad-watchdog not loaded"
 
 for f in sidecar-rescue set-ipad-resolution mac-power-mode; do
     if [ -x "$HOME/bin/$f" ] && bash -n "$HOME/bin/$f" 2>/dev/null; then
