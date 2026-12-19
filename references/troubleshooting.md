@@ -46,11 +46,14 @@
 
 ---
 
-## 3. 接了物理显示器却被抢走主屏（镜像模式误判）
+## 3. 接了物理显示器却被抢走主屏 / 分辨率被锁成 iPad 比例
 
-- **症状**：在家插着 4K/240Hz 显示器时，`watchdog.log` 仍输出 `开机默认：iPad 已设为主屏`。
-- **根因**：当随航设为「镜像」且 iPad 为 Master Mirror 时，`CGGetActiveDisplayList()` 不会返回被镜像的物理显示器，导致 `physicalDisplay()` 误判为无头模式。
-- **修复**：本技能的 [patch-ipad-sidecar.py](../scripts/patch-ipad-sidecar.py) 已将 `physicalDisplay()` 改为 **`CGGetOnlineDisplayList()`**，并在 `applyBootMainPreference()` 中加了 `physicalDisplay() != nil` 保护。
+- **情况 A（镜像模式误判无头）**：在家插着 4K/240Hz 显示器时，`watchdog.log` 仍输出 `开机默认：iPad 已设为主屏`。
+  - **根因**：当随航设为「镜像」且 iPad 为 Master Mirror 时，`CGGetActiveDisplayList()` 不会返回被镜像的物理显示器，导致 `physicalDisplay()` 误判为无头模式。
+  - **修复**：本技能的 [patch-ipad-sidecar.py](../scripts/patch-ipad-sidecar.py) 已将 `physicalDisplay()` 改为 **`CGGetOnlineDisplayList()`**，并在 `applyBootMainPreference()` 中加了 `physicalDisplay() != nil` 保护。
+- **情况 B（macOS 记住了旧的 Mirror 拓扑）**：虚拟屏已经正常回收（`vdisplay.log` 出现 `实体屏在位，回收自动创建的虚拟屏`），但物理显示器仍显示 `Mirror: On` / `Master Mirror = Sidecar Display` 且分辨率被压成 iPad 比例（如 `1116×834`）。
+  - **根因**：macOS WindowServer 记住了此前「物理屏镜像到 iPad」的组合，重新插线时自动恢复。
+  - **修复**：在 **系统设置 → 显示器** 把 iPad 改为「用作单独显示器」并将物理显示器设为主屏（或用 `CGConfigureDisplayMirrorOfDisplay(cfg, d, kCGNullDirectDisplay)` + `CGCompleteDisplayConfiguration(cfg, .permanently)` 解除镜像并把物理显示器移回 `(0, 0)`）。提交 `.permanently` 后 macOS 会永久记住扩展模式。
 
 ---
 
