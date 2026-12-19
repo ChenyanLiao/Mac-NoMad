@@ -1,4 +1,4 @@
-# nomad-mac
+# Mac-NoMad
 
 **把 Apple Silicon Mac mini / Mac Studio 变成「移动供电 + 无物理显示器 + iPad 无线随航当主屏 + 跨网防失联救援底座」的可复现 AI Agent Skill。**
 
@@ -32,17 +32,17 @@
 
 把下面这段提示词直接发给你的 Antigravity / Claude Code / Codex CLI：
 
-> 请安装并使用 https://github.com/ChenyanLiao/nomad-mac 这个 `nomad-mac` skill，帮我把这台 Mac mini / Mac Studio 配置成可移动、无显示器开机自动无线连 iPad 当主屏的小服务器。先读取 `SKILL.md` 并运行 `scripts/probe-env.sh` 探测环境，严格按 Phase 0–5 关卡制推进；涉及 `sudo` 或 macOS 系统隐私开关时停下来引导我操作，并用命令行校验通过后再继续。
+> 请安装并使用 https://github.com/ChenyanLiao/Mac-NoMad 这个 `nomad-mac` skill，帮我把这台 Mac mini / Mac Studio 配置成可移动、无显示器开机自动无线连 iPad 当主屏的小服务器。先读取 `SKILL.md` 并运行 `scripts/probe-env.sh` 探测环境，严格按 Phase 0–5 关卡制推进；涉及 `sudo` 或 macOS 系统隐私开关时停下来引导我操作，并用命令行校验通过后再继续。
 
 ### 方式二：安装到本机 Skills 目录
 
 ```bash
 # Antigravity 全局技能目录
-git clone https://github.com/ChenyanLiao/nomad-mac.git ~/.gemini/config/skills/nomad-mac
+git clone https://github.com/ChenyanLiao/Mac-NoMad.git ~/.gemini/config/skills/nomad-mac
 
 # Claude Code / Codex CLI（按需）
-# git clone https://github.com/ChenyanLiao/nomad-mac.git ~/.claude/skills/nomad-mac
-# git clone https://github.com/ChenyanLiao/nomad-mac.git ~/.codex/skills/nomad-mac
+# git clone https://github.com/ChenyanLiao/Mac-NoMad.git ~/.claude/skills/nomad-mac
+# git clone https://github.com/ChenyanLiao/Mac-NoMad.git ~/.codex/skills/nomad-mac
 ```
 
 安装后在对话中直接说：「用 `nomad-mac` 帮我配置无头 Mac mini / Mac Studio + iPad 随航」即可触发。
@@ -52,7 +52,7 @@ git clone https://github.com/ChenyanLiao/nomad-mac.git ~/.gemini/config/skills/n
 ## 目录结构
 
 ```text
-nomad-mac/
+Mac-NoMad/
 ├── SKILL.md                               # Agent 核心指令与 Phase 0–5 关卡流程
 ├── references/
 │   ├── architecture-and-hardware.md       # 四层架构、供电方案、iPad 分辨率矩阵、触控代差

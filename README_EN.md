@@ -1,4 +1,4 @@
-# nomad-mac
+# Mac-NoMad
 
 **A reproducible AI Agent Skill to turn an Apple Silicon Mac mini or Mac Studio into a portable, headless mini-server that auto-connects an iPad via Sidecar as the sole primary HiDPI display — zero hardware dummy plugs required.**
 
@@ -20,12 +20,12 @@ Give this skill repo to any AI Coding Agent with terminal access (**Antigravity,
 
 ### Option 1: Prompt Your AI Agent
 
-> Please install and follow the `nomad-mac` skill from https://github.com/ChenyanLiao/nomad-mac to configure this Mac mini / Mac Studio as a portable headless server with an iPad as its primary Sidecar display. Read `SKILL.md` first, run `scripts/probe-env.sh`, and proceed phase by phase with programmatic verification at every gate.
+> Please install and follow the `nomad-mac` skill from https://github.com/ChenyanLiao/Mac-NoMad to configure this Mac mini / Mac Studio as a portable headless server with an iPad as its primary Sidecar display. Read `SKILL.md` first, run `scripts/probe-env.sh`, and proceed phase by phase with programmatic verification at every gate.
 
 ### Option 2: Install Globally
 
 ```bash
-git clone https://github.com/ChenyanLiao/nomad-mac.git ~/.gemini/config/skills/nomad-mac
+git clone https://github.com/ChenyanLiao/Mac-NoMad.git ~/.gemini/config/skills/nomad-mac
 ```
 
 ## Security Notes

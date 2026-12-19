@@ -12,7 +12,7 @@ description: >-
   Sidecar -1010 / -201 / Tailscale Fake-IP conflicts.
 ---
 
-# nomad-mac — Mac mini / Mac Studio Headless Sidecar Server
+# Mac-NoMad — Mac mini / Mac Studio Headless Sidecar Server
 
 将 Apple Silicon **Mac mini / Mac Studio** 配置为**「移动供电 + 无物理显示器（Headless）+ iPad 无线随航自动作为唯一主屏 + 跨网防失联救援底座」**的双栖便携小服务器：
 - **出门**：拔掉显示器插上移动电源，按电源键自动登录桌面 → 自动创建匹配 iPad 比例的 2x HiDPI 虚拟屏 → 纯无线连接 iPad 并设为唯一主屏；
